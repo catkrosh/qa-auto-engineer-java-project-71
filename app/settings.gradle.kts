@@ -1,1 +1,5 @@
 rootProject.name = "app"
+
+plugins {
+    id("io.github.ben-manes.versions") version "0.67.0"
+}
