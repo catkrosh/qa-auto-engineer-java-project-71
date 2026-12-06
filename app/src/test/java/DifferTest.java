@@ -35,6 +35,7 @@ public class DifferTest {
 
         String correct = readFixture("diff1.txt");
         String correct2 = readFixture("diff2.txt");
+        String correct3 = readFixture("diff3.txt");
 
         Path notAJson = Paths.get(getClass().getClassLoader().getResource("file3.json").toURI());
 
@@ -49,6 +50,9 @@ public class DifferTest {
         assertThrows(JacksonException.class, () -> Differ.generate(file1, notAJson, "stylish"));
 
         assertThrows(IOException.class, () -> Differ.generate(file1, notAFile, "stylish"));
+
+        out = Differ.generate(file1, file2, "plain");
+        assertEquals(out, correct3);
     }
 
     @Test
@@ -58,6 +62,7 @@ public class DifferTest {
 
         String correct = readFixture("diff1.txt");
         String correct2 = readFixture("diff2.txt");
+        String correct3 = readFixture("diff3.txt");
 
         Path notAYaml = Paths.get(getClass().getClassLoader().getResource("file3.yml").toURI());
 
@@ -70,6 +75,8 @@ public class DifferTest {
 
         assertThrows(MismatchedInputException.class, () -> Differ.generate(file1, notAYaml, "stylish"));
 
+        out = Differ.generate(file1, file2, "plain");
+        assertEquals(out, correct3);
     }
 
 
