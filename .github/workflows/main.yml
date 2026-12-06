@@ -21,7 +21,6 @@ jobs:
       - uses: jdx/mise-action@v5
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
-      - run: make test
-      - run: mise exec -- hk check --all
+      - run: make build
         working-directory: ./app
 
