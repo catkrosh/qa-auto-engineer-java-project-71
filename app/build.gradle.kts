@@ -2,6 +2,7 @@ plugins {
     id("java")
     id("application")
     id("com.diffplug.spotless") version "8.12.0"
+    id("jacoco")
 }
 
 group = "hexlet.code"
@@ -30,3 +31,27 @@ application {
 tasks.getByName("run", JavaExec::class) {
     standardInput = System.`in`
 }
+
+val coverageExcludes = listOf("hexlet/code/App.class", "hexlet/code/AppCli.class")
+
+fun JacocoReportBase.excludeEntryPoint() {
+    classDirectories.setFrom(
+        files(classDirectories.files.map { fileTree(it) { exclude(coverageExcludes) } }),
+    )
+}
+
+tasks.jacocoTestCoverageVerification {
+    dependsOn(tasks.jacocoTestReport)
+    excludeEntryPoint()
+    violationRules {
+        rule {
+            limit {
+                counter = "INSTRUCTION"
+                value = "COVEREDRATIO"
+                minimum = "0.80".toBigDecimal()
+            }
+        }
+    }
+}
+
+tasks.check { dependsOn(tasks.jacocoTestCoverageVerification) }

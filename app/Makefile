@@ -1,4 +1,4 @@
-build:
+build: test lint
 	./gradlew clean build
 
 install:
