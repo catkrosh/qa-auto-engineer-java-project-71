@@ -40,3 +40,6 @@ cd qa-auto-engineer-java-project-71
 
 ## Differ.generate 1 (7й шаг)
 https://asciinema.org/a/2XxvkipkB0ElowRc
+
+## Differ.generate.yaml (9й шаг)
+https://asciinema.org/a/P7GDvp180ditrkhM
