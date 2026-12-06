@@ -7,4 +7,10 @@ install:
 run-dist: install 
 	./build/install/app/bin/app
 
+lint:
+	./gradlew spotlessCheck
+
+test:
+	./gradlew test
+
 .PHONY: build
