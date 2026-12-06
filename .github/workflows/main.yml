@@ -23,3 +23,5 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
       - run: make test
       - run: mise exec -- hk check --all
+        working-directory: ./app
+
