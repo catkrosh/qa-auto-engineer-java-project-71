@@ -43,3 +43,5 @@ https://asciinema.org/a/2XxvkipkB0ElowRc
 
 ## Differ.generate.yaml (9й шаг)
 https://asciinema.org/a/P7GDvp180ditrkhM
+## Differ.generate.stylish (10й шаг)
+https://asciinema.org/a/PA4dKgr8AFYYrDjk

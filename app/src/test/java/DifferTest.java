@@ -5,81 +5,70 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DifferTest {
 
+    private static Path getFixture(String name) throws IOException, URISyntaxException {
+        return Paths.get(Objects.requireNonNull(DifferTest.class.getClassLoader().getResource(name)).toURI());
+    }
+
+    private static String readFixture(String name) throws IOException, URISyntaxException {
+        return Files.readString(getFixture(name));
+    }
+
     @Test
     public void testGenerate() throws URISyntaxException, IOException {
-        Path notAFile = Paths.get("no/such.file");
-        assertThrows(IOException.class, () -> Differ.generate(notAFile, notAFile));
+        Path notAFile = Paths.get("no/such.file.json");
+        assertThrows(IOException.class, () -> Differ.generate(notAFile, notAFile, "stylish"));
     }
-    private String correct = "{\n" +
-            "- follow : false\n" +
-            "  host : hexlet.io\n" +
-            "- proxy : 123.234.53.22\n" +
-            "- timeout : 50\n" +
-            "+ timeout : 20\n" +
-            "+ verbose : true\n" +
-            "}";
-
-    private String correct2 = "{\n" +
-            "  follow : false\n" +
-            "  host : hexlet.io\n" +
-            "  proxy : 123.234.53.22\n" +
-            "  timeout : 50\n" +
-            "}";
 
     @Test
     public void testGenerateJson() throws URISyntaxException, IOException {
-        Path file1 = Paths.get(getClass().getClassLoader().getResource("file1.json").toURI());
-        Path file2 = Paths.get(getClass().getClassLoader().getResource("file2.json").toURI());
+        Path file1 = getFixture("file1.json");
+        Path file2 = getFixture("file2.json");
+
+        String correct = readFixture("diff1.txt");
+        String correct2 = readFixture("diff2.txt");
 
         Path notAJson = Paths.get(getClass().getClassLoader().getResource("file3.json").toURI());
 
         Path notAFile = Paths.get("no/such.file");
 
-        var out = Differ.generate(file1, file2);
+        var out = Differ.generate(file1, file2, "stylish");
         assertEquals(out, correct);
 
-        out = Differ.generate(file1, file1);
+        out = Differ.generate(file1, file1, "stylish");
         assertEquals(out, correct2);
 
-        assertThrows(JacksonException.class, () -> Differ.generate(file1, notAJson));
+        assertThrows(JacksonException.class, () -> Differ.generate(file1, notAJson, "stylish"));
 
-        assertThrows(IOException.class, () -> Differ.generate(file1, notAFile));
+        assertThrows(IOException.class, () -> Differ.generate(file1, notAFile, "stylish"));
     }
-
-    private String correctYaml = "- follow: false\n" +
-            "  host: hexlet.io\n" +
-            "- proxy: 123.234.53.22\n" +
-            "- timeout: 50\n" +
-            "+ timeout: 20\n" +
-            "+ verbose: true\n";
-
-    private String correctYaml2 = "  follow: false\n" +
-            "  host: hexlet.io\n" +
-            "  proxy: 123.234.53.22\n" +
-            "  timeout: 50\n";
 
     @Test
     public void testGenerateYaml() throws URISyntaxException, IOException {
-        Path file1 = Paths.get(getClass().getClassLoader().getResource("file1.yml").toURI());
-        Path file2 = Paths.get(getClass().getClassLoader().getResource("file2.yml").toURI());
+        Path file1 = getFixture("file1.yml");
+        Path file2 = getFixture("file2.yml");
+
+        String correct = readFixture("diff1.txt");
+        String correct2 = readFixture("diff2.txt");
 
         Path notAYaml = Paths.get(getClass().getClassLoader().getResource("file3.yml").toURI());
 
 
-        var out = Differ.generate(file1, file2);
-        assertEquals(out, correctYaml);
+        var out = Differ.generate(file1, file2, "stylish");
+        assertEquals(out, correct);
 
-        out = Differ.generate(file1, file1);
-        assertEquals(out, correctYaml2);
+        out = Differ.generate(file1, file1, "stylish");
+        assertEquals(out, correct2);
 
-        assertThrows(MismatchedInputException.class, () -> Differ.generate(file1, notAYaml));
+        assertThrows(MismatchedInputException.class, () -> Differ.generate(file1, notAYaml, "stylish"));
 
     }
 
