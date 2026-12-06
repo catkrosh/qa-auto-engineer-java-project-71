@@ -1,6 +1,7 @@
 # Вычислитель отличий (Java)
 
 [![hexlet-check](https://github.com/catkrosh/qa-auto-engineer-java-project-71/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/catkrosh/qa-auto-engineer-java-project-71/actions)
+[![Build](https://github.com/catkrosh/qa-auto-engineer-java-project-71/actions/workflows/main.yml/badge.svg)](https://github.com/catkrosh/qa-auto-engineer-java-project-71/actions/workflows/main.yml)
 
 Консольная утилита, которая сравнивает два файла JSON или YAML по ключам первого уровня и выводит разницу в трёх форматах. Вы разбираете аргументы командной строки через picocli, читаете оба формата через Jackson и выносите каждый формат вывода в свой класс. Тесты на JUnit вы пишете сами, а сборка в GitHub Actions проверяет стиль и порог покрытия.
 
