@@ -40,7 +40,7 @@ class AppCli implements Callable<Integer> {
             return -1;
         }
 
-        Differ.generate(path1, path2);
+        System.out.println(Differ.generate(path1, path2));
 
         return 0;
     }
