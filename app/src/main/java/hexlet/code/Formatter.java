@@ -22,14 +22,14 @@ public class Formatter {
             String key = diff.getKey();
 
             if (state == Diff.unchanged ) {
-                result.append("  ").append(key).append(" : ").append(diff.getOldVal()).append('\n');
+                result.append("  ").append(key).append(": ").append(diff.getOldVal()).append('\n');
             } else {
                 if (state == Diff.removed || state == Diff.modified) {
-                    result.append("- ").append(key).append(" : ").append(diff.getOldVal()).append('\n');
+                    result.append("- ").append(key).append(": ").append(diff.getOldVal()).append('\n');
                 }
 
                 if (state == Diff.added || state == Diff.modified) {
-                    result.append("+ ").append(key).append(" : ").append(diff.getNewVal()).append('\n');
+                    result.append("+ ").append(key).append(": ").append(diff.getNewVal()).append('\n');
                 }
             }
         }
