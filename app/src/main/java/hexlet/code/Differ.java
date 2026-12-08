@@ -14,7 +14,7 @@ import java.util.TreeSet;
 
 public class Differ {
 
-    public static String generate(Path path1, Path path2, String format) throws JacksonException, IOException {
+    public static String generate(Path path1, Path path2, String format) throws IOException {
         var fileA = Parser.parse(path1);
         var fileB = Parser.parse(path2);
 
@@ -32,16 +32,16 @@ public class Differ {
         throw new RuntimeException("Unknown file format");
     }
 
-    public static String generate(Path path1, Path path2) throws JacksonException, IOException {
+    public static String generate(Path path1, Path path2) throws IOException {
         return generate(path1, path2, "stylish");
     }
 
-    public static String generate(String path1, String path2, String format) throws JacksonException, IOException {
+    public static String generate(String path1, String path2, String format) throws IOException {
         return generate(FileSystems.getDefault().getPath(path1),
                         FileSystems.getDefault().getPath(path2), format);
     }
 
-    public static String generate(String path1, String path2) throws JacksonException, IOException {
+    public static String generate(String path1, String path2) throws IOException {
         return generate(path1, path2, "stylish");
     }
 }
