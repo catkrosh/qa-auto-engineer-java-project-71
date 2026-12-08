@@ -17,14 +17,13 @@ public class Differ {
         var fileA = Parser.parse(path1);
         var fileB = Parser.parse(path2);
 
-        TreeSet<String> keys = new TreeSet<String>();
-        keys.addAll(fileA.keySet());
-        keys.addAll(fileB.keySet());
+
+        var diffs = Diff.prepare(fileA, fileB);
 
         if(format.equals("stylish")) {
-            return Formatter.formatStylish(keys, fileA, fileB);
+            return Formatter.formatStylish(diffs);
         } else if(format.equals("plain")) {
-            return Formatter.formatPlain(keys, fileA, fileB);
+            return Formatter.formatPlain(diffs);
         }
 
         throw new RuntimeException("Unknown file format");

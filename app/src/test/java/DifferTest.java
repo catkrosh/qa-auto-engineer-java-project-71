@@ -42,17 +42,17 @@ public class DifferTest {
         Path notAFile = Paths.get("no/such.file");
 
         var out = Differ.generate(file1, file2, "stylish");
-        assertEquals(out, correct);
+        assertEquals(correct, out);
 
         out = Differ.generate(file1, file1, "stylish");
-        assertEquals(out, correct2);
+        assertEquals(correct2, out);
 
         assertThrows(JacksonException.class, () -> Differ.generate(file1, notAJson, "stylish"));
 
         assertThrows(IOException.class, () -> Differ.generate(file1, notAFile, "stylish"));
 
         out = Differ.generate(file1, file2, "plain");
-        assertEquals(out, correct3);
+        assertEquals(correct3, out);
     }
 
     @Test
@@ -68,15 +68,15 @@ public class DifferTest {
 
 
         var out = Differ.generate(file1, file2, "stylish");
-        assertEquals(out, correct);
+        assertEquals(correct, out);
 
         out = Differ.generate(file1, file1, "stylish");
-        assertEquals(out, correct2);
+        assertEquals(correct2, out);
 
         assertThrows(MismatchedInputException.class, () -> Differ.generate(file1, notAYaml, "stylish"));
 
         out = Differ.generate(file1, file2, "plain");
-        assertEquals(out, correct3);
+        assertEquals(correct3, out);
     }
 
 

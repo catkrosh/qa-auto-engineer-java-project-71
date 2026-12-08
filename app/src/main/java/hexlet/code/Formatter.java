@@ -2,52 +2,38 @@ package hexlet.code;
 
 import java.awt.*;
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.TreeSet;
 
 public class Formatter {
-    public static String getStringOrNUll(String key, Map<String, Object> map) {
-        var val = map.get(key);
 
-        if (val == null) {
-            return "null";
-        } else {
-            return val.toString();
-        }
-    }
+    public static String formatStylish(List<Diff> diffs) {
+        StringBuilder result = new StringBuilder();
 
-    public static String formatStylish(TreeSet<String> keys, Map<String, Object> fileA, Map<String, Object> fileB) {
-        String out = "{\n";
+        result.append("{\n");
 
-        for(String key : keys) {
-            var valA = getStringOrNUll(key, fileA);
-            var valB = getStringOrNUll(key, fileB);
+        for(Diff diff : diffs) {
+            int state = diff.getState();
+            String key = diff.getKey();
 
-            if (fileA.containsKey(key) && valA.equals(valB) ) {
-                out += "  " + key + " : " + valA + "\n";
+            if (state == Diff.unchanged ) {
+                result.append("  ").append(key).append(" : ").append(diff.getOldVal()).append('\n');
             } else {
-                if (fileA.containsKey(key)) {
-                    out += "- " + key + " : " + valA + "\n";
+                if (state == Diff.removed || state == Diff.modified) {
+                    result.append("- ").append(key).append(" : ").append(diff.getOldVal()).append('\n');
                 }
 
-                if (fileB.containsKey(key)) {
-                    out += "+ " + key + " : " + valB + "\n";
+                if (state == Diff.added || state == Diff.modified) {
+                    result.append("+ ").append(key).append(" : ").append(diff.getNewVal()).append('\n');
                 }
             }
         }
 
-        out += "}";
+        result.append("}");
 
-        return out;
-    }
-
-    public static boolean sameVal(Object a, Object b) {
-        if (a == null || b == null) {
-            return a == b;
-        } else {
-            return a.equals(b);
-        }
+        return result.toString();
     }
 
     public static String formatVal(Object val) {
@@ -62,31 +48,30 @@ public class Formatter {
         }
     }
 
-    public static String formatPlain(TreeSet<String> keys, Map<String, Object> fileA, Map<String, Object> fileB) {
-        String out = "";
+    public static String formatPlain(List<Diff> diffs) {
+        StringBuilder result = new StringBuilder();
 
-        for(String key : keys) {
-            var valA = fileA.get(key);
-            var valB = fileB.get(key);
+        for(Diff diff : diffs) {
 
-            if(fileA.containsKey(key) && fileB.containsKey(key)) {
-                if(!sameVal(valA, valB)) {
-                    out += "Property '"+key+"' ";
-                    out += "was updated. ";
-                    out += "From " +formatVal(valA)+" to " + formatVal(valB);
-                    out += "\n";
-                }
-            } else if(fileA.containsKey(key)) {
-                out += "Property '"+key+"' ";
-                out += "was removed";
-                out += "\n";
-            } else if(fileB.containsKey(key)) {
-                out += "Property '"+key+"' ";
-                out += "was added with value: " + formatVal(valB);
-                out += "\n";
+            if (diff.getState() == Diff.unchanged)
+                continue;
+
+            switch (diff.getState()) {
+                case Diff.modified:
+                    result.append("Property '").append(diff.getKey()).append("' was updated. From ")
+                            .append(formatVal(diff.getOldVal())).append(" to ")
+                            .append(formatVal(diff.getNewVal())).append('\n');
+                    break;
+                case Diff.added:
+                    result.append("Property '").append(diff.getKey()).append("' was added with value: ")
+                            .append(formatVal(diff.getNewVal())).append('\n');
+                    break;
+                case Diff.removed:
+                    result.append("Property '").append(diff.getKey()).append("' was removed\n");
+                    break;
             }
         }
 
-        return out;
+        return result.toString();
     }
 }
