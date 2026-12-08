@@ -1,5 +1,8 @@
 package hexlet.code;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import java.awt.*;
 import java.util.Collection;
 import java.util.List;
@@ -73,5 +76,10 @@ public class Formatter {
         }
 
         return result.toString();
+    }
+
+    public static String formatJson(List<Diff> diffs) throws JsonProcessingException {
+        ObjectMapper mapper = new ObjectMapper();
+        return mapper.writeValueAsString(diffs);
     }
 }

@@ -47,4 +47,5 @@ https://asciinema.org/a/P7GDvp180ditrkhM
 https://asciinema.org/a/PA4dKgr8AFYYrDjk
 ## Differ.generate.plain (11й шаг)
 https://asciinema.org/a/sGVVFQD0pKsQcHE3
-
+## Differ.generate.json (12й)
+https://asciinema.org/a/xGPE4wNZAMPkSXpJ

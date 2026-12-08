@@ -24,6 +24,8 @@ public class Differ {
             return Formatter.formatStylish(diffs);
         } else if(format.equals("plain")) {
             return Formatter.formatPlain(diffs);
+        } else if(format.equals("json")) {
+            return Formatter.formatJson(diffs);
         }
 
         throw new RuntimeException("Unknown file format");
