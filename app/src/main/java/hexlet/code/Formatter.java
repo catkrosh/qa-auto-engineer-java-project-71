@@ -22,14 +22,14 @@ public class Formatter {
             String key = diff.getKey();
 
             if (state == Diff.unchanged ) {
-                result.append("  ").append(key).append(" : ").append(diff.getOldVal()).append('\n');
+                result.append("    ").append(key).append(": ").append(diff.getOldVal()).append('\n');
             } else {
                 if (state == Diff.removed || state == Diff.modified) {
-                    result.append("- ").append(key).append(" : ").append(diff.getOldVal()).append('\n');
+                    result.append("  - ").append(key).append(": ").append(diff.getOldVal()).append('\n');
                 }
 
                 if (state == Diff.added || state == Diff.modified) {
-                    result.append("+ ").append(key).append(" : ").append(diff.getNewVal()).append('\n');
+                    result.append("  + ").append(key).append(": ").append(diff.getNewVal()).append('\n');
                 }
             }
         }
@@ -53,6 +53,7 @@ public class Formatter {
 
     public static String formatPlain(List<Diff> diffs) {
         StringBuilder result = new StringBuilder();
+        String last = diffs.getLast();
 
         for(Diff diff : diffs) {
 
@@ -63,16 +64,19 @@ public class Formatter {
                 case Diff.modified:
                     result.append("Property '").append(diff.getKey()).append("' was updated. From ")
                             .append(formatVal(diff.getOldVal())).append(" to ")
-                            .append(formatVal(diff.getNewVal())).append('\n');
+                            .append(formatVal(diff.getNewVal()));
                     break;
                 case Diff.added:
                     result.append("Property '").append(diff.getKey()).append("' was added with value: ")
-                            .append(formatVal(diff.getNewVal())).append('\n');
+                            .append(formatVal(diff.getNewVal()));
                     break;
                 case Diff.removed:
-                    result.append("Property '").append(diff.getKey()).append("' was removed\n");
+                    result.append("Property '").append(diff.getKey()).append("' was removed");
                     break;
             }
+
+            if (diff != last)
+                result.append("\n");
         }
 
         return result.toString();
