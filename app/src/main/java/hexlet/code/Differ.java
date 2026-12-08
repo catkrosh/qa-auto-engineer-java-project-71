@@ -7,6 +7,7 @@ import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
 
 
 import java.io.IOException;
+import java.nio.file.FileSystems;
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.TreeSet;
@@ -32,6 +33,15 @@ public class Differ {
     }
 
     public static String generate(Path path1, Path path2) throws JacksonException, IOException {
+        return generate(path1, path2, "stylish");
+    }
+
+    public static String generate(String path1, String path2, String format) throws JacksonException, IOException {
+        return generate(FileSystems.getDefault().getPath(path1),
+                        FileSystems.getDefault().getPath(path2), format);
+    }
+
+    public static String generate(String path1, String path2) throws JacksonException, IOException {
         return generate(path1, path2, "stylish");
     }
 }
