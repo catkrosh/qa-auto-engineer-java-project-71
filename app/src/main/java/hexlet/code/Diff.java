@@ -6,34 +6,26 @@ import java.util.Map;
 import java.util.TreeSet;
 
 public class Diff {
+    private final String key;
+    private final Object oldVal;
+    private final Object newVal;
+    private final DiffState state;
+
     public String getKey() {
         return key;
     }
-
-    private String key;
 
     public Object getOldVal() {
         return oldVal;
     }
 
-    private final Object oldVal;
-
     public Object getNewVal() {
         return newVal;
     }
 
-    private final Object newVal;
-
-    public int getState() {
+    public DiffState getState() {
         return state;
     }
-
-    private final int state;
-
-    public static final int unchanged = 0;
-    public static final int modified = 1;
-    public static final int added = 2;
-    public static final int removed = 3;
 
     public Diff(String Key, Map<String, Object> fileA, Map<String, Object> fileB) {
         key = Key;
@@ -44,13 +36,13 @@ public class Diff {
         var hasNewVal = fileB.containsKey(key);
 
         if (((oldVal != null && oldVal.equals(newVal)) || oldVal == newVal)) {
-            state = unchanged;
-        } else if (hasOldVal && hasNewVal){
-            state = modified;
+            state = DiffState.UNCHANGED;
+        } else if (hasOldVal && hasNewVal) {
+            state = DiffState.MODIFIED;
         } else if (!hasNewVal) {
-            state = removed;
+            state = DiffState.REMOVED;
         } else {
-            state = added;
+            state = DiffState.ADDED;
         }
     }
 
@@ -61,7 +53,7 @@ public class Diff {
         keys.addAll(fileA.keySet());
         keys.addAll(fileB.keySet());
 
-        for(String key : keys) {
+        for (String key : keys) {
             result.add(new Diff(key, fileA, fileB));
         }
 

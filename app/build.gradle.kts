@@ -1,5 +1,4 @@
 plugins {
-    id("java")
     id("application")
     id("com.diffplug.spotless") version "8.12.0"
     id("jacoco")
@@ -56,3 +55,13 @@ tasks.jacocoTestCoverageVerification {
 }
 
 tasks.check { dependsOn(tasks.jacocoTestCoverageVerification) }
+
+spotless {
+    java {
+        importOrder()
+        removeUnusedImports()
+        googleJavaFormat().aosp()
+        formatAnnotations()
+        leadingTabsToSpaces(4)
+    }
+}

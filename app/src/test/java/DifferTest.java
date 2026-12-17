@@ -1,37 +1,37 @@
-import com.fasterxml.jackson.core.JacksonException;
-import com.fasterxml.jackson.databind.exc.MismatchedInputException;
-import hexlet.code.Differ;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
+import hexlet.code.Differ;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Objects;
-
-import static org.junit.jupiter.api.Assertions.*;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 public class DifferTest {
 
     private static Path getFixture(String name) throws IOException, URISyntaxException {
-        return Paths.get(Objects.requireNonNull(DifferTest.class.getClassLoader().getResource(name)).toURI());
+        return Paths.get(
+                Objects.requireNonNull(
+                        DifferTest.class.getClassLoader().getResource(name).toURI()));
     }
 
     private static String readFixture(String name) throws IOException, URISyntaxException {
         return Files.readString(getFixture(name));
     }
 
-    @Test
-    public void testGenerate() throws URISyntaxException, IOException {
-        Path notAFile = Paths.get("no/such.file.json");
-        assertThrows(IOException.class, () -> Differ.generate(notAFile, notAFile, "stylish"));
-    }
-
-    @Test
-    public void testGenerateJson() throws URISyntaxException, IOException {
-        Path file1 = getFixture("file1.json");
-        Path file2 = getFixture("file2.json");
+    @ParameterizedTest
+    @MethodSource({"jsonProvider", "yamlProvider"})
+    void testGenerate(String missingName, String fileName1, String fileName2, String wrongName)
+            throws IOException, URISyntaxException {
+        var missingFile = Paths.get(missingName);
+        var file1 = getFixture(fileName1);
+        var file2 = getFixture(fileName2);
+        var wrongFormat = getFixture(wrongName);
 
         String correct = readFixture("diff1.txt");
         String correct2 = readFixture("diff2.txt");
@@ -39,19 +39,14 @@ public class DifferTest {
         String correct4 = readFixture("diff4.json");
         String correct5 = readFixture("diff5.json");
 
-        Path notAJson = Paths.get(getClass().getClassLoader().getResource("file3.json").toURI());
-
-        Path notAFile = Paths.get("no/such.file");
+        assertThrows(IOException.class, () -> Differ.generate(missingFile, missingFile, "stylish"));
+        assertThrows(IOException.class, () -> Differ.generate(file1, wrongFormat, "stylish"));
 
         var out = Differ.generate(file1, file2, "stylish");
         assertEquals(correct, out);
 
         out = Differ.generate(file1, file1, "stylish");
         assertEquals(correct2, out);
-
-        assertThrows(JacksonException.class, () -> Differ.generate(file1, notAJson, "stylish"));
-
-        assertThrows(IOException.class, () -> Differ.generate(file1, notAFile, "stylish"));
 
         out = Differ.generate(file1, file2, "plain");
         assertEquals(correct3, out);
@@ -63,35 +58,12 @@ public class DifferTest {
         assertEquals(correct5, out);
     }
 
-    @Test
-    public void testGenerateYaml() throws URISyntaxException, IOException {
-        Path file1 = getFixture("file1.yml");
-        Path file2 = getFixture("file2.yml");
+    static Stream<Arguments> jsonProvider() throws IOException, URISyntaxException {
+        return Stream.of(
+                Arguments.of("no/such.file.json", "file1.json", "file2.json", "file3.json"));
+    }
 
-        String correct = readFixture("diff1.txt");
-        String correct2 = readFixture("diff2.txt");
-        String correct3 = readFixture("diff3.txt");
-        String correct4 = readFixture("diff4.json");
-        String correct5 = readFixture("diff5.json");
-
-        Path notAYaml = Paths.get(getClass().getClassLoader().getResource("file3.yml").toURI());
-
-
-        var out = Differ.generate(file1, file2, "stylish");
-        assertEquals(correct, out);
-
-        out = Differ.generate(file1, file1, "stylish");
-        assertEquals(correct2, out);
-
-        assertThrows(MismatchedInputException.class, () -> Differ.generate(file1, notAYaml, "stylish"));
-
-        out = Differ.generate(file1, file2, "plain");
-        assertEquals(correct3, out);
-
-        out = Differ.generate(file1, file2, "json");
-        assertEquals(correct4, out);
-
-        out = Differ.generate(file1, file1, "json");
-        assertEquals(correct5, out);
+    static Stream<Arguments> yamlProvider() throws IOException, URISyntaxException {
+        return Stream.of(Arguments.of("no/such.file.yml", "file1.yml", "file2.yml", "file3.yml"));
     }
 }
