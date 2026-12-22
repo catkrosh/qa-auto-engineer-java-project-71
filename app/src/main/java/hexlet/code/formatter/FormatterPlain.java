@@ -1,4 +1,4 @@
-package hexlet.code.Formatter;
+package hexlet.code.formatter;
 
 import hexlet.code.Diff;
 import java.util.Collection;
@@ -20,7 +20,6 @@ public class FormatterPlain implements Formatter {
 
     public String format(List<Diff> diffs) {
         StringBuilder result = new StringBuilder();
-        Diff last = diffs.getLast();
 
         for (Diff diff : diffs) {
             var state = diff.getState();
@@ -43,11 +42,11 @@ public class FormatterPlain implements Formatter {
                 case REMOVED:
                     result.append("Property '").append(diff.getKey()).append("' was removed");
                     break;
-                default:
+                case UNCHANGED:
                     continue;
             }
 
-            if (diff != last) result.append("\n");
+            if (diff != diffs.getLast()) result.append("\n");
         }
 
         return result.toString();

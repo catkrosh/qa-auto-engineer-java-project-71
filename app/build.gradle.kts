@@ -32,7 +32,7 @@ tasks.getByName("run", JavaExec::class) {
     standardInput = System.`in`
 }
 
-val coverageExcludes = listOf("hexlet/code/App.class", "hexlet/code/AppCli.class")
+val coverageExcludes = listOf("hexlet/code/App.class")
 
 fun JacocoReportBase.excludeEntryPoint() {
     classDirectories.setFrom(

@@ -13,10 +13,10 @@ public class Parser {
 
         if (type.equals("json")) {
             objectMapper = new ObjectMapper();
-        } else if (type.contains("yml") || type.contains("yaml")) {
+        } else if (type.equals("yaml")) {
             objectMapper = new YAMLMapper();
         } else {
-            throw new IOException("wrong file type");
+            throw new IOException("Unknown type \"" + type + "\"");
         }
 
         return objectMapper.readValue(content, new TypeReference<Map<String, Object>>() {});

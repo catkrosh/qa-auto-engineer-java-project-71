@@ -1,4 +1,4 @@
-package hexlet.code.Formatter;
+package hexlet.code.formatter;
 
 import hexlet.code.Diff;
 import hexlet.code.DiffState;

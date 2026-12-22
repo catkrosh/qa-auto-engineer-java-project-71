@@ -8,7 +8,11 @@ import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
 
-@Command(name = "app", mixinStandardHelpOptions = true, version = "app 1.0", description = "")
+@Command(
+        name = "app",
+        mixinStandardHelpOptions = true,
+        version = "app 1.0",
+        description = "Compares two configuration files and shows a difference.")
 public class App implements Callable<Integer> {
 
     @Parameters(index = "0", description = "path to first file.")
@@ -24,7 +28,7 @@ public class App implements Callable<Integer> {
     private String format;
 
     @Override
-    public Integer call() throws Exception { // your business logic goes here...
+    public Integer call() throws Exception {
         Path path1 = FileSystems.getDefault().getPath(filepath1);
         Path path2 = FileSystems.getDefault().getPath(filepath2);
 
